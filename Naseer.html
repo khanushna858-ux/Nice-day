@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nice Day ❤️ Naseer</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    overflow:hidden;
+    font-family:Arial, sans-serif;
+    background:#080014;
+    color:white;
+    height:100vh;
+}
+
+.page{
+    position:absolute;
+    width:100%;
+    height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    opacity:0;
+    transform:scale(1.08);
+    transition:1.2s ease;
+    pointer-events:none;
+    overflow:hidden;
+}
+
+.page.active{
+    opacity:1;
+    transform:scale(1);
+    pointer-events:auto;
+}
+
+/* PAGE 1 */
+.page1{
+    background:
+    radial-gradient(circle at 50% 20%,#ffd6ec,transparent 25%),
+    linear-gradient(135deg,#ff5fa2,#8b2be2,#26105e);
+}
+
+.sun{
+    position:absolute;
+    width:180px;
+    height:180px;
+    border-radius:50%;
+    background:#fff5a3;
+    box-shadow:0 0 80px #fff2a1;
+    top:12%;
+    animation:sunrise 4s ease-in-out infinite alternate;
+}
+
+@keyframes sunrise{
+    from{transform:translateY(20px);opacity:.8}
+    to{transform:translateY(-15px);opacity:1}
+}
+
+.content{
+    position:relative;
+    z-index:5;
+    padding:25px;
+}
+
+.small{
+    font-size:20px;
+    letter-spacing:5px;
+    animation:fade 2s infinite alternate;
+}
+
+.big{
+    font-size:clamp(55px,14vw,120px);
+    font-weight:900;
+    letter-spacing:8px;
+    margin:15px 0;
+    text-shadow:
+    0 0 10px white,
+    0 0 30px #ff8ed0,
+    0 0 60px #ff4fa3;
+    animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+    from{transform:scale(1)}
+    to{transform:scale(1.04)}
+}
+
+@keyframes fade{
+    from{opacity:.5}
+    to{opacity:1}
+}
+
+/* PAGE 2 */
+.page2{
+    background:
+    linear-gradient(135deg,#17002b,#7a145f,#ff4f9a);
+}
+
+.card{
+    width:min(90%,650px);
+    padding:45px 25px;
+    border-radius:35px;
+    background:rgba(255,255,255,.12);
+    backdrop-filter:blur(15px);
+    border:1px solid rgba(255,255,255,.3);
+    box-shadow:0 0 60px rgba(255,110,200,.5);
+}
+
+.card h1{
+    font-size:clamp(38px,9vw,75px);
+    margin-bottom:20px;
+}
+
+.card p{
+    font-size:clamp(20px,5vw,30px);
+    line-height:1.6;
+}
+
+/* PAGE 3 */
+.page3{
+    background:
+    radial-gradient(circle at center,#ff91ca,#681f87 45%,#10001d);
+}
+
+.naseer{
+    font-size:clamp(55px,15vw,130px);
+    font-weight:900;
+    letter-spacing:10px;
+    background:linear-gradient(90deg,#fff,#ffd1ed,#fff);
+    -webkit-background-clip:text;
+    color:transparent;
+    animation:nameMove 2.5s ease-in-out infinite alternate;
+    filter:drop-shadow(0 0 25px #ffb1dd);
+}
+
+@keyframes nameMove{
+    from{transform:scale(.9) rotate(-2deg)}
+    to{transform:scale(1.08) rotate(2deg)}
+}
+
+/* PAGE 4 */
+.page4{
+    background:
+    linear-gradient(160deg,#24002e,#8e1d69,#ff8ab9);
+}
+
+.loveText{
+    font-size:clamp(35px,8vw,70px);
+    font-weight:bold;
+    line-height:1.35;
+    text-shadow:0 0 20px #fff;
+}
+
+.highlight{
+    display:block;
+    color:#fff6a8;
+    font-size:clamp(42px,10vw,85px);
+    margin-top:20px;
+    animation:bounce 1.8s infinite;
+}
+
+@keyframes bounce{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-15px)}
+}
+
+/* PAGE 5 */
+.page5{
+    background:
+    radial-gradient(circle at 50% 45%,#ffb7dc,#661b80 50%,#0b0018);
+}
+
+.flower{
+    font-size:clamp(80px,20vw,180px);
+    animation:flower 2s infinite alternate;
+}
+
+@keyframes flower{
+    from{transform:scale(.8) rotate(-5deg)}
+    to{transform:scale(1.1) rotate(5deg)}
+}
+
+.flowerText{
+    font-size:clamp(25px,6vw,45px);
+    margin-top:20px;
+}
+
+/* PAGE 6 */
+.page6{
+    background:
+    linear-gradient(135deg,#080019,#32115f,#c52e91);
+}
+
+.finalBox{
+    width:min(90%,700px);
+    padding:40px 25px;
+}
+
+.finalBox h1{
+    font-size:clamp(38px,9vw,75px);
+    margin-bottom:25px;
+}
+
+.finalBox p{
+    font-size:clamp(20px,5vw,30px);
+    line-height:1.7;
+}
+
+.signature{
+    margin-top:25px;
+    font-size:25px;
+    color:#ffd5ec;
+}
+
+/* HEARTS */
+.heart{
+    position:absolute;
+    bottom:-50px;
+    font-size:25px;
+    animation:floatUp linear forwards;
+    opacity:.8;
+}
+
+@keyframes floatUp{
+    from{
+        transform:translateY(0) rotate(0);
+        opacity:0;
+    }
+    10%{opacity:1}
+    to{
+        transform:translateY(-115vh) rotate(360deg);
+        opacity:0;
+    }
+}
+
+/* SPARKLES */
+.spark{
+    position:absolute;
+    width:5px;
+    height:5px;
+    background:white;
+    border-radius:50%;
+    box-shadow:0 0 12px white;
+    animation:sparkle 2s infinite alternate;
+}
+
+@keyframes sparkle{
+    from{opacity:.1;transform:scale(.5)}
+    to{opacity:1;transform:scale(1.8)}
+}
+
+/* NEXT BUTTON */
+.next{
+    position:fixed;
+    bottom:25px;
+    left:50%;
+    transform:translateX(-50%);
+    z-index:100;
+    border:0;
+    padding:13px 28px;
+    border-radius:50px;
+    background:rgba(255,255,255,.18);
+    color:white;
+    font-size:16px;
+    backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,.4);
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<section class="page page1 active">
+    <div class="sun"></div>
+
+    <div class="content">
+        <div class="small">A BEAUTIFUL DAY FOR</div>
+        <div class="big">NASEER</div>
+        <div style="font-size:25px;">🌸✨ Have A Nice Day ✨🌸</div>
+    </div>
+</section>
+
+<!-- PAGE 2 -->
+<section class="page page2">
+    <div class="card">
+        <div style="font-size:55px;">🌷</div>
+        <h1>Good Morning ✨</h1>
+        <p>
+            May your day be filled with<br>
+            happiness, beautiful moments<br>
+            and lots of reasons to smile. 💖
+        </p>
+    </div>
+</section>
+
+<!-- PAGE 3 -->
+<section class="page page3">
+    <div class="content">
+        <div style="font-size:25px;letter-spacing:5px;">
+            TODAY'S SPECIAL NAME
+        </div>
+
+        <div class="naseer">
+            NASEER
+        </div>
+
+        <div style="font-size:28px;margin-top:20px;">
+            👑✨ The Special One ✨👑
+        </div>
+    </div>
+</section>
+
+<!-- PAGE 4 -->
+<section class="page page4">
+    <div class="content">
+        <div class="loveText">
+            Ek special message<br>
+            ek special person ke liye 💖
+        </div>
+
+        <span class="highlight">
+            Mera Shehzada 👑<br>
+            Mera Bacha 🧸❤️
+        </span>
+    </div>
+</section>
+
+<!-- PAGE 5 -->
+<section class="page page5">
+    <div class="content">
+        <div class="flower">🌹</div>
+
+        <div class="flowerText">
+            Tumhara din phoolon ki tarah<br>
+            khoobsurat ho 🌸✨
+        </div>
+    </div>
+</section>
+
+<!-- PAGE 6 -->
+<section class="page page6">
+    <div class="finalBox">
+        <div style="font-size:60px;">💖✨</div>
+
+        <h1>
+            Have A<br>
+            Beautiful Day
+        </h1>
+
+        <p>
+            Smile more 😊<br>
+            Stay happy 🌸<br>
+            Keep shining ✨
+        </p>
+
+        <div class="signature">
+            Especially for <b>Naseer</b> ❤️
+        </div>
+    </div>
+</section>
+
+<button class="next" onclick="nextPage()">
+    Tap for next ✨
+</button>
+
+<script>
+
+let current = 0;
+const pages = document.querySelectorAll(".page");
+
+function nextPage(){
+
+    pages[current].classList.remove("active");
+
+    current++;
+
+    if(current >= pages.length){
+        current = 0;
+    }
+
+    pages[current].classList.add("active");
+}
+
+/* AUTO PAGE CHANGE */
+setInterval(nextPage,6000);
+
+
+/* FLOATING HEARTS */
+function createHeart(){
+
+    const heart = document.createElement("div");
+    heart.className = "heart";
+
+    const symbols = ["❤️","💖","💕","💗","🌸","✨","💫"];
+    heart.innerHTML =
+        symbols[Math.floor(Math.random()*symbols.length)];
+
+    heart.style.left = Math.random()*100 + "vw";
+
+    heart.style.fontSize =
+        (15 + Math.random()*30) + "px";
+
+    heart.style.animationDuration =
+        (5 + Math.random()*6) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },12000);
+}
+
+setInterval(createHeart,350);
+
+
+/* SPARKLES */
+for(let i=0;i<50;i++){
+
+    const s=document.createElement("div");
+
+    s.className="spark";
+
+    s.style.left=Math.random()*100+"vw";
+    s.style.top=Math.random()*100+"vh";
+
+    s.style.animationDelay=
+        Math.random()*2+"s";
+
+    document.body.appendChild(s);
+}
+
+
+/* TAP ANYWHERE FOR NEXT */
+document.body.addEventListener("click",function(e){
+
+    if(e.target.classList.contains("next")) return;
+
+    nextPage();
+
+});
+
+</script>
+
+</body>
+</html>
